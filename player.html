@@ -238,7 +238,8 @@ body tr:hover {
 
 .match-header {
   display: grid;
-  grid-template-columns: 110px 410px 1fr 410px 1fr 150px;
+  grid-template-columns: 115px 403px 1fr 410px 1fr 150px;
+  align-items: center;
   align-items: center;
   gap: 30px;
   font-weight: bold;
@@ -269,9 +270,9 @@ body tr:hover {
 
 .mmr-group {
   display: grid;
-  grid-template-columns: 10px 158px 60px 48px;
+  grid-template-columns: 24px 158px 60px 48px;
   justify-self: end;
-  width: 216px;
+  width: 218px;
   text-align: right;
 }
 
@@ -291,7 +292,7 @@ body tr:hover {
 
 .match-row {
   display: grid;
-  grid-template-columns: 120px 425px 1fr 425px 1fr 140px;
+  grid-template-columns: 120px 432px 1fr 432px 1fr 140px;
   align-items: center;
   gap: 30px;
   padding: 18px 15px;
@@ -309,13 +310,21 @@ body tr:hover {
   grid-template-columns:
     17px    /* race icon */
     1fr     /* name */
+     
     70px    /* points */
     48px    /* points delta */
     56px    /* mmr */
     48px;   /* mmr delta */
   align-items: center;
   gap: .25rem .5rem;
+
 }
+
+
+
+
+
+
 
 .player-card {
   display: contents;
@@ -331,6 +340,7 @@ body tr:hover {
   text-overflow: ellipsis;
   min-width: 0;
   font-weight: 500;
+
 }
 
 .player-name:hover {
@@ -346,6 +356,12 @@ body tr:hover {
 .player-points, .player-rating { 
   font-size: 1rem;
   color: var(--text-light);
+  text-align: right;
+  justify-content: flex-end;
+}
+.player-points span {
+  display: inline-block;
+  min-width: 5ch;
   text-align: right;
 }
 
