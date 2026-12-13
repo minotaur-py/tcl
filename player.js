@@ -196,7 +196,8 @@ document.addEventListener("click", () => {
 
   // --- Get full player stats ---
   const allPlayers = Object.entries(ratings).map(([id, v]) => {
-    const [games, mu, sigma, wins, p, t, z, r_, ts, , pW, tW, zW, rW, , rPw, rTw, rZw, rPl, rTl, rZl, points] = v;
+    const [games, , sigma, wins, p, t, z, r_, ts, , pW, tW, zW, rW, , rPw, rTw, rZw, rPl, rTl, rZl, points] = v;
+    const mu = v[31];
     return {
       id, games, mu, sigma, wins,
       races: [p, t, z, r_],
@@ -742,9 +743,9 @@ function playerCard(p) {
   <img
     src="${pointsIcon}"
     alt=""
-    style="width:28px; height:14px; object-fit:contain;"
+    style="width:28px; height:14px; object-fit:contain; flex-shrink:0;"
   >
-  <span>${pts}</span>
+  <span style="margin-left:auto; text-align:right; font-variant-numeric:tabular-nums;">${pts}</span>
 </div>
 
 
@@ -924,20 +925,20 @@ async function loadPlayerData(playerId) {
 
   
   // [..., mu_p, sigma_p, mu_t, sigma_t, mu_z, sigma_z, mu_r, sigma_r]
-  const muSigmaStart = rating.length - 8;
+  const muSigmaStart = rating.length - 7;
 
   const estimatedMMR = {
     p: {
-      mu: rating[muSigmaStart + 0] ?? 0,
-      sigma: rating[muSigmaStart + 1] ?? 0
+      mu: rating[muSigmaStart + 1] ?? 0,
+      sigma: rating[muSigmaStart + 2] ?? 0
     },
     t: {
-      mu: rating[muSigmaStart + 2] ?? 0,
-      sigma: rating[muSigmaStart + 3] ?? 0
+      mu: rating[muSigmaStart + 3] ?? 0,
+      sigma: rating[muSigmaStart + 4] ?? 0
     },
     z: {
-      mu: rating[muSigmaStart + 4] ?? 0,
-      sigma: rating[muSigmaStart + 5] ?? 0
+      mu: rating[muSigmaStart + 5] ?? 0,
+      sigma: rating[muSigmaStart + 6] ?? 0
     }
   };
 
@@ -1382,8 +1383,8 @@ if (mode === "pergame") {
   const sigma = playerStats.estimatedMMR[key].sigma;
 
   valueText =
-  `MMR: ${Math.round(mu)}. ` +
-  `Uncertainty: ${sigma.toFixed(2)}.`;
+    `MMR: ${mu}. ` +
+    `Uncertainty: ${sigma}.`;
 
 
 } else {

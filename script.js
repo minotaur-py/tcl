@@ -290,24 +290,26 @@ function buildGlobalRankMap(ratings) {
 
 function renderLeaderboard(ratings, names) {
   const allPlayers = Object.entries(ratings).map(([id, v]) => {
-    const [games, mu, sigma, wins, pCount, tCount, zCount, rCount, ts] = v;
+    const [games, , sigma, wins, pCount, tCount, zCount, rCount, ts] = v;
+    const mu = v[31]
     const rating = v[21];
     const losses = games - wins;
+    const displayMmr = mu;
     return {
-      id, games, mu, sigma, wins, losses,
+      id, games, mu, sigma, displayMmr, wins, losses,
       races: [pCount, zCount, tCount, rCount],
       ts,
       rating
     };
   });
 
-const rankedPlayers = rankPlayers(
-  allPlayers.map(p => ({
-    ...p,
-    points: p.rating   // adapt leaderboard "rating" to ranking "points"
-  })),
-  names
-);
+  const rankedPlayers = rankPlayers(
+    allPlayers.map(p => ({
+      ...p,
+      points: p.rating   // adapt leaderboard "rating" to ranking "points"
+    })),
+    names
+  );
 
   tbody.innerHTML = "";
 
@@ -340,7 +342,7 @@ const rankedPlayers = rankPlayers(
         )}
       </td>
       <td>
-        ${maybeLink(`${p.mu.toFixed(0)}`, withSeason(`player.html?id=${p.id}`, viewingSeason))}
+        ${maybeLink(`${p.displayMmr.toFixed(0)}`, withSeason(`player.html?id=${p.id}`, viewingSeason))}
       </td>
       <td>
         ${maybeLink(`${p.wins}-${p.losses}`, withSeason(`player.html?id=${p.id}`, viewingSeason))}
