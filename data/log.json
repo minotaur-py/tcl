@@ -1,16 +1,6 @@
 [
     {
         "status": "ALL OK.",
-        "start_time": 1796360470.4155545,
-        "mode_selected": 2,
-        "mode_actual": 2,
-        "games_checked": 216,
-        "new_customs": 8,
-        "games_processed": 1838,
-        "duration": 20.067556142807007
-    },
-    {
-        "status": "ALL OK.",
         "start_time": 1796382074.377014,
         "mode_selected": 2,
         "mode_actual": 2,
@@ -998,5 +988,15 @@
         "new_customs": 0,
         "games_processed": 2100,
         "duration": 34.695889472961426
+    },
+    {
+        "status": "ALL OK.",
+        "start_time": 1798477283.655697,
+        "mode_selected": 2,
+        "mode_actual": 2,
+        "games_checked": 190,
+        "new_customs": 0,
+        "games_processed": 2100,
+        "duration": 25.331393718719482
     }
 ]
